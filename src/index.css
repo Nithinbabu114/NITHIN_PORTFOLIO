@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-midnight: #10131C;
+  --color-midnight-soft: #191E2B;
+  --color-midnight-deep: #0B0E15;
+  --color-orange-electric: #FF7139;
+  --color-amber-warm: #FFB45C;
+  --color-paper: #F4F2ED;
+  --color-ink: #10131C;
+  --color-ink-muted: #525866;
+  --color-chalk: #F5F5F2;
+  --color-chalk-muted: #A6ABB8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #10131C;
+    color: #F5F5F2;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle grain texture used sparingly on hero dark canvas */
+.ambient-radial-dark {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 78% 22%, rgba(255, 113, 57, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 15% 80%, rgba(255, 180, 92, 0.06), transparent 65%);
+}
+
+.ambient-radial-closing {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 95%, rgba(255, 113, 57, 0.16), transparent 70%);
+}
+
+/* Respect reduced motion across all custom animations and transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle horizontal grid lines on dark editorial canvas */
+.hairline-grid-dark {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(245, 245, 242, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 242, 0.025) 1px, transparent 1px);
+}
+
+/* Subtle focus ring styling */
+:focus-visible {
+  outline: 2px solid #FF7139;
+  outline-offset: 2px;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #10131C;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C3345;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7139;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+}
